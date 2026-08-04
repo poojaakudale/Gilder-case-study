@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin:0; }
+  a { color:#183D2A; text-decoration:none; }
+  a:hover { color:#0f2a1c; }
+  ::selection { background:#F5B800; color:#183D2A; }
+</style>
+</helmet>
+
+<div style="background:#EAF8E8;color:#12271B;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;">
+
+  <!-- ===== NAV ===== -->
+  <nav style="position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 40px;background:rgba(24,61,42,0.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(245,184,0,0.18);">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#F5B800;color:#183D2A;font:800 17px 'Plus Jakarta Sans',sans-serif;">G</span>
+      <span style="font:800 20px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;letter-spacing:-0.01em;">GILDer<span style="color:#F5B800;">.</span></span>
+      <span style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#7fae90;border-left:1px solid rgba(245,184,0,0.3);padding-left:12px;margin-left:4px;">Case Study</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:28px;">
+      <a data-nav="snapshot" href="#snapshot" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">Overview</a>
+      <a data-nav="problem" href="#problem" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">Problem</a>
+      <a data-nav="domain" href="#domain" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">Domain</a>
+      <a data-nav="research" href="#research" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">Research</a>
+      <a data-nav="ia" href="#ia" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">Architecture</a>
+      <a data-nav="wireframes" href="#wireframes" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">Wireframes</a>
+      <a data-nav="designsystem" href="#designsystem" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">System</a>
+      <a data-nav="showcase" href="#showcase" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">Showcase</a>
+      <a data-nav="reflection" href="#reflection" style="font:500 14px Inter,sans-serif;color:#c9e0d1;">Reflection</a>
+    </div>
+    <a href="#showcase" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;background:#F5B800;color:#183D2A;font:700 13px 'Plus Jakarta Sans',sans-serif;">View Final UI →</a>
+  </nav>
+
+  <!-- ===== 01 HERO ===== -->
+  <header id="hero" style="background:#123020;position:relative;padding:96px 40px 120px;overflow:hidden;">
+    <div style="position:absolute;top:-160px;right:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,0,0.16),transparent 68%);"></div>
+    <div style="position:absolute;bottom:-200px;left:-140px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(63,125,90,0.35),transparent 70%);"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:30px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(245,184,0,0.14);border:1px solid rgba(245,184,0,0.32);font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#F5B800;">USDC Bond Protocol · Built on Base</span>
+      </div>
+      <h1 style="margin:0;font:800 84px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.03em;line-height:0.98;color:#EAF8E8;">GILDer Protocol<span style="color:#F5B800;">.</span></h1>
+      <p style="margin:28px 0 0;max-width:720px;font:400 22px Inter,sans-serif;line-height:1.55;color:#bcd9c6;">Designing an institutional-grade interface for deterministic, on-chain fixed-yield bonds — where capital stays transparent, principal stays protected, and complex DeFi mechanics read as calmly as a private-banking statement.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:52px;background:rgba(245,184,0,0.14);border:1px solid rgba(245,184,0,0.14);border-radius:16px;overflow:hidden;max-width:900px;">
+        <div style="background:#0f2a1b;padding:22px 24px;">
+          <div style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#7fae90;">Role</div>
+          <div style="margin-top:8px;font:700 17px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">Product Designer<br><span style="font:500 13px Inter,sans-serif;color:#9cc0a9;">UX · UI · Systems</span></div>
+        </div>
+        <div style="background:#0f2a1b;padding:22px 24px;">
+          <div style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#7fae90;">Duration</div>
+          <div style="margin-top:8px;font:700 17px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">12 Weeks<br><span style="font:500 13px Inter,sans-serif;color:#9cc0a9;">Q1 – Q2 2026</span></div>
+        </div>
+        <div style="background:#0f2a1b;padding:22px 24px;">
+          <div style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#7fae90;">Industry</div>
+          <div style="margin-top:8px;font:700 17px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">DeFi / FinTech<br><span style="font:500 13px Inter,sans-serif;color:#9cc0a9;">Structured yield</span></div>
+        </div>
+        <div style="background:#0f2a1b;padding:22px 24px;">
+          <div style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#7fae90;">Tools</div>
+          <div style="margin-top:8px;font:700 17px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">Figma · FigJam<br><span style="font:500 13px Inter,sans-serif;color:#9cc0a9;">Maze · Principle</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:64px;border-radius:18px;overflow:hidden;border:1px solid rgba(245,184,0,0.18);box-shadow:0 50px 90px -40px rgba(0,0,0,0.6);">
+        <div style="display:flex;align-items:center;gap:8px;padding:14px 20px;background:#0b2015;">
+          <span style="width:12px;height:12px;border-radius:50%;background:#F5B800;"></span>
+          <span style="width:12px;height:12px;border-radius:50%;background:#3f7d5a;"></span>
+          <span style="width:12px;height:12px;border-radius:50%;background:#2a5740;"></span>
+          <span style="margin-left:16px;font:500 13px 'JetBrains Mono',monospace;color:#7fae90;">app.gilder.finance / dashboard</span>
+        </div>
+        <img src="assets/dashboard-dark.png" alt="GILDer dashboard" style="display:block;width:100%;">
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 02 SNAPSHOT ===== -->
+  <section id="snapshot" style="padding:110px 40px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">02</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Project Snapshot</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:820px;line-height:1.08;">A full product design engagement, from problem framing to a shipped design system.</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;">Platform</div>
+          <div style="margin-top:10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Web app + marketing site</div>
+          <p style="margin:10px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;">Responsive dashboard, transactional flows, and a public landing experience.</p>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;">Users</div>
+          <div style="margin-top:10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Retail + institutional</div>
+          <p style="margin:10px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;">From first-time yield seekers to treasury managers deploying larger tickets.</p>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;">Chain / Asset</div>
+          <div style="margin-top:10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Base · USDC in / out</div>
+          <p style="margin:10px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;">Deposits and yield settle in USDC — no volatile reward token in the core loop.</p>
+        </div>
+        <div style="background:#183D2A;border-radius:16px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7fae90;">Scope</div>
+          <div style="margin-top:10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">End-to-end</div>
+          <p style="margin:10px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#bcd9c6;">Research, IA, task flows, wireframes, high-fidelity UI, and a maintained component library.</p>
+        </div>
+        <div style="background:#183D2A;border-radius:16px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7fae90;">Deliverables</div>
+          <div style="margin-top:10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">30+ screens</div>
+          <p style="margin:10px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#bcd9c6;">Two themes (light + dark), a design system, and interactive prototypes for testing.</p>
+        </div>
+        <div style="background:#F5B800;border-radius:16px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#8a6a00;">Design themes</div>
+          <div style="margin-top:10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#183D2A;">Soft Mint + Deep Green</div>
+          <p style="margin:10px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#4a3d0a;">A calm daylight surface and a focused dark surface, sharing one component language.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 ABOUT ===== -->
+  <section id="about" style="padding:20px 40px 110px;">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">03</span>
+          <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+          <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">About the Product</span>
+        </div>
+        <h2 style="margin:0 0 24px;font:800 44px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;line-height:1.1;">Fixed-term bonds, on-chain — engineered for predictability.</h2>
+        <p style="margin:0 0 18px;font:400 18px Inter,sans-serif;line-height:1.7;color:#40544a;">GILDer is a three-year USDC bond protocol. Members deploy stable capital into <strong style="color:#183D2A;">Standard</strong> or <strong style="color:#183D2A;">Turbo</strong> bonds and receive daily interest paid in USDC — not a volatile emission token.</p>
+        <p style="margin:0;font:400 18px Inter,sans-serif;line-height:1.7;color:#40544a;">A fixed on-chain allocation rule keeps 80% of every deposit ring-fenced in a Safe Vault that backs principal, while the remaining 20% powers the yield engine. The product's promise is legibility: every mechanic is visible, and every number reconciles.</p>
+      </div>
+      <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);box-shadow:0 40px 80px -50px rgba(16,44,30,0.5);">
+        <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#183D2A;">
+          <span style="width:11px;height:11px;border-radius:50%;background:#F5B800;"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#3f7d5a;"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:#2a5740;"></span>
+          <span style="margin-left:14px;font:500 12px 'JetBrains Mono',monospace;color:#7fae90;">gilder.finance</span>
+        </div>
+        <div style="height:520px;overflow:hidden;background:#EAF8E8;">
+          <img src="assets/landing-light.jpg" alt="GILDer landing page" style="display:block;width:100%;object-fit:cover;object-position:top;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 PROBLEM ===== -->
+  <section id="problem" style="background:#123020;padding:110px 40px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-120px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,0,0.10),transparent 70%);"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">04</span>
+        <span style="width:26px;height:2px;background:#F5B800;opacity:0.4;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#7fae90;">Problem Statement</span>
+      </div>
+      <h2 style="margin:0 0 20px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#EAF8E8;max-width:900px;line-height:1.1;">DeFi yield is hard to trust because the interface rarely explains where the money goes.</h2>
+      <p style="margin:0 0 52px;max-width:760px;font:400 19px Inter,sans-serif;line-height:1.7;color:#bcd9c6;">Investors who understand traditional fixed income are willing to enter DeFi — but existing dashboards bury the mechanics behind hype, jargon, and volatile reward tokens. The interface has to earn trust before the protocol can.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.14);border-radius:16px;padding:30px;">
+          <div style="font:800 32px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">01</div>
+          <h3 style="margin:14px 0 10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">Opaque capital flow</h3>
+          <p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#9cc0a9;">Users can't see how a deposit is split, where principal sits, or what backs the yield they're promised.</p>
+        </div>
+        <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.14);border-radius:16px;padding:30px;">
+          <div style="font:800 32px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">02</div>
+          <h3 style="margin:14px 0 10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">Cognitive overload</h3>
+          <p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#9cc0a9;">Bonds, loans, LTV, auto-compounding and token mechanics collide on one screen with no clear hierarchy.</p>
+        </div>
+        <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.14);border-radius:16px;padding:30px;">
+          <div style="font:800 32px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">03</div>
+          <h3 style="margin:14px 0 10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">Risk stays invisible</h3>
+          <p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#9cc0a9;">Borrowing against a position quietly raises liquidation risk, but LTV and protocol health are never surfaced in context.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 GOALS ===== -->
+  <section id="goals" style="padding:110px 40px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">05</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Goals</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">What success needed to look like.</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:36px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:22px;">Business goals</div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div style="display:flex;gap:14px;"><span style="flex:none;width:26px;height:26px;border-radius:8px;background:#F5B800;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">1</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#40544a;">Convert cautious, fixed-income-literate investors into first-time depositors.</p></div>
+            <div style="display:flex;gap:14px;"><span style="flex:none;width:26px;height:26px;border-radius:8px;background:#F5B800;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">2</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#40544a;">Position GILDer as institutional-grade, not another high-APY farm.</p></div>
+            <div style="display:flex;gap:14px;"><span style="flex:none;width:26px;height:26px;border-radius:8px;background:#F5B800;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">3</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#40544a;">Encourage longer lock durations and re-investment through clear, honest projections.</p></div>
+          </div>
+        </div>
+        <div style="background:#183D2A;border-radius:18px;padding:36px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7fae90;margin-bottom:22px;">UX goals</div>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div style="display:flex;gap:14px;"><span style="flex:none;width:26px;height:26px;border-radius:8px;background:#EAF8E8;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">1</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#cfe6d6;">Make the flow of capital visible at every step — deposit, allocation, yield, exit.</p></div>
+            <div style="display:flex;gap:14px;"><span style="flex:none;width:26px;height:26px;border-radius:8px;background:#EAF8E8;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">2</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#cfe6d6;">Let users model outcomes before committing, with no surprises at exit.</p></div>
+            <div style="display:flex;gap:14px;"><span style="flex:none;width:26px;height:26px;border-radius:8px;background:#EAF8E8;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">3</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#cfe6d6;">Surface risk — LTV, protocol health — in context, exactly when a decision depends on it.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 MY ROLE ===== -->
+  <section id="role" style="padding:20px 40px 110px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">06</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">My Role</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+        <div>
+          <h2 style="margin:0 0 22px;font:800 44px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;line-height:1.1;">Sole product designer, embedded with the protocol team.</h2>
+          <p style="margin:0 0 18px;font:400 18px Inter,sans-serif;line-height:1.7;color:#40544a;">I owned the design end-to-end: framing the problem with the founders, mapping the domain with the smart-contract engineers, and translating dense financial logic into an interface a first-time depositor could trust.</p>
+          <p style="margin:0;font:400 18px Inter,sans-serif;line-height:1.7;color:#40544a;">I worked closely with two front-end engineers, one solidity engineer, and the founder acting as product owner — running weekly critiques and validating flows with target users.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;"><span style="font:600 16px Inter,sans-serif;color:#12271B;">Research &amp; domain mapping</span><span style="font:700 13px 'Plus Jakarta Sans',sans-serif;color:#183D2A;background:#EAF8E8;padding:6px 12px;border-radius:999px;">Owned</span></div>
+          <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;"><span style="font:600 16px Inter,sans-serif;color:#12271B;">IA, flows &amp; wireframes</span><span style="font:700 13px 'Plus Jakarta Sans',sans-serif;color:#183D2A;background:#EAF8E8;padding:6px 12px;border-radius:999px;">Owned</span></div>
+          <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;"><span style="font:600 16px Inter,sans-serif;color:#12271B;">Visual design &amp; system</span><span style="font:700 13px 'Plus Jakarta Sans',sans-serif;color:#183D2A;background:#EAF8E8;padding:6px 12px;border-radius:999px;">Owned</span></div>
+          <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;"><span style="font:600 16px Inter,sans-serif;color:#12271B;">Prototyping &amp; usability testing</span><span style="font:700 13px 'Plus Jakarta Sans',sans-serif;color:#183D2A;background:#EAF8E8;padding:6px 12px;border-radius:999px;">Owned</span></div>
+          <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;"><span style="font:600 16px Inter,sans-serif;color:#12271B;">Front-end handoff &amp; QA</span><span style="font:700 13px 'Plus Jakarta Sans',sans-serif;color:#51665A;background:#f0f6ee;padding:6px 12px;border-radius:999px;">Collaborated</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 DOMAIN ===== -->
+  <section id="domain" style="padding:110px 40px;background:#e0f2dc;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">07</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Understanding the Domain</span>
+      </div>
+      <h2 style="margin:0 0 16px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:820px;line-height:1.1;">You can't design what you don't understand.</h2>
+      <p style="margin:0 0 46px;max-width:720px;font:400 18px Inter,sans-serif;line-height:1.7;color:#40544a;">Before sketching a single screen, I built a shared glossary with the engineering team. These eight concepts became the vocabulary the entire interface is organised around.</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+        <div style="background:#fff;border-radius:16px;padding:26px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="width:40px;height:40px;border-radius:11px;background:#183D2A;display:flex;align-items:center;justify-content:center;font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;margin-bottom:16px;">D</div>
+          <h3 style="margin:0 0 8px;font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">DeFi</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Decentralised finance — financial services running on smart contracts instead of a bank, settled transparently on-chain.</p>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:26px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="width:40px;height:40px;border-radius:11px;background:#183D2A;display:flex;align-items:center;justify-content:center;font:800 13px 'Plus Jakarta Sans',sans-serif;color:#F5B800;margin-bottom:16px;">$</div>
+          <h3 style="margin:0 0 8px;font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">USDC</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">A fully-reserved dollar stablecoin. Deposits and interest are denominated in USDC, so returns read in real money — not tokens.</p>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:26px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="width:40px;height:40px;border-radius:11px;background:#3f7d5a;display:flex;align-items:center;justify-content:center;font:800 13px 'Plus Jakarta Sans',sans-serif;color:#fff;margin-bottom:16px;">SB</div>
+          <h3 style="margin:0 0 8px;font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Standard Bond</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">The base three-year term deposit. Earns ~20% annual yield, paid daily in USDC to the member's wallet.</p>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:26px;border:2px solid #F5B800;">
+          <div style="width:40px;height:40px;border-radius:11px;background:#F5B800;display:flex;align-items:center;justify-content:center;font:800 13px 'Plus Jakarta Sans',sans-serif;color:#183D2A;margin-bottom:16px;">TB</div>
+          <h3 style="margin:0 0 8px;font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Turbo Bond</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">A compounding mode where earned interest loops back into principal, lifting the effective rate to ~27.5% net.</p>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:26px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="width:40px;height:40px;border-radius:11px;background:#3f7d5a;display:flex;align-items:center;justify-content:center;font:800 12px 'Plus Jakarta Sans',sans-serif;color:#fff;margin-bottom:16px;">TVG</div>
+          <h3 style="margin:0 0 8px;font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">TVG</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Treasury-backed Value Guarantee — a floor price the treasury defends for the GILDer token, anchoring its value.</p>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:26px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="width:40px;height:40px;border-radius:11px;background:#3f7d5a;display:flex;align-items:center;justify-content:center;font:800 12px 'Plus Jakarta Sans',sans-serif;color:#fff;margin-bottom:16px;">LTV</div>
+          <h3 style="margin:0 0 8px;font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">LTV</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Loan-to-Value — how much a member has borrowed against their Safe Vault. The core risk signal in the loan flow.</p>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:26px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="width:40px;height:40px;border-radius:11px;background:#183D2A;display:flex;align-items:center;justify-content:center;font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;margin-bottom:16px;">♥</div>
+          <h3 style="margin:0 0 8px;font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Protocol Health</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">The live solvency view — TVL, treasury runway, collateralisation, and coverage — proving the protocol can pay.</p>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:26px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="width:40px;height:40px;border-radius:11px;background:#183D2A;display:flex;align-items:center;justify-content:center;font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;margin-bottom:16px;">⛨</div>
+          <h3 style="margin:0 0 8px;font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Wallet Auth</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Signing in by connecting a self-custody wallet — no password. The wallet is both identity and vault key.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 08 RESEARCH ===== -->
+  <section id="research" style="padding:110px 40px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">08</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Research Process</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">A double-diamond, grounded in the domain.</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.10);margin-bottom:40px;">
+        <div style="padding:30px 26px;background:#fff;border-right:1px solid rgba(24,61,42,0.08);">
+          <div style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#F5B800;">Phase 01</div>
+          <h3 style="margin:10px 0 10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Discover</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Stakeholder interviews, competitor teardown, and domain workshops with engineering.</p>
+        </div>
+        <div style="padding:30px 26px;background:#fff;border-right:1px solid rgba(24,61,42,0.08);">
+          <div style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#F5B800;">Phase 02</div>
+          <h3 style="margin:10px 0 10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Define</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Personas, journey mapping, and a prioritised problem list agreed with the product owner.</p>
+        </div>
+        <div style="padding:30px 26px;background:#fff;border-right:1px solid rgba(24,61,42,0.08);">
+          <div style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#F5B800;">Phase 03</div>
+          <h3 style="margin:10px 0 10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Design</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">IA, task flows, and wireframes iterated from low to high fidelity against the glossary.</p>
+        </div>
+        <div style="padding:30px 26px;background:#183D2A;">
+          <div style="font:600 11px Inter,sans-serif;letter-spacing:0.16em;text-transform:uppercase;color:#F5B800;">Phase 04</div>
+          <h3 style="margin:10px 0 10px;font:700 20px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">Deliver</h3>
+          <p style="margin:0;font:400 14px Inter,sans-serif;line-height:1.6;color:#bcd9c6;">Prototype testing, a documented design system, and structured engineering handoff.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:24px;">
+        <div style="background:#183D2A;border-radius:16px;padding:32px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7fae90;margin-bottom:18px;">Methods</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span style="font:600 13px Inter,sans-serif;color:#183D2A;background:#EAF8E8;padding:8px 14px;border-radius:999px;">8 user interviews</span>
+            <span style="font:600 13px Inter,sans-serif;color:#183D2A;background:#EAF8E8;padding:8px 14px;border-radius:999px;">6 competitor audits</span>
+            <span style="font:600 13px Inter,sans-serif;color:#183D2A;background:#EAF8E8;padding:8px 14px;border-radius:999px;">Domain workshops</span>
+            <span style="font:600 13px Inter,sans-serif;color:#183D2A;background:#EAF8E8;padding:8px 14px;border-radius:999px;">Card sorting</span>
+            <span style="font:600 13px Inter,sans-serif;color:#183D2A;background:#EAF8E8;padding:8px 14px;border-radius:999px;">Moderated usability tests</span>
+            <span style="font:600 13px Inter,sans-serif;color:#183D2A;background:#EAF8E8;padding:8px 14px;border-radius:999px;">Prototype walkthroughs</span>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:32px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:18px;">Key findings</div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;gap:14px;"><span style="flex:none;color:#F5B800;font:800 18px 'Plus Jakarta Sans',sans-serif;">“</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#40544a;">Users trusted a number only when they could trace where it came from.</p></div>
+            <div style="display:flex;gap:14px;"><span style="flex:none;color:#F5B800;font:800 18px 'Plus Jakarta Sans',sans-serif;">“</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#40544a;">"Auto-compound" and "TVG" meant nothing without an inline explanation.</p></div>
+            <div style="display:flex;gap:14px;"><span style="flex:none;color:#F5B800;font:800 18px 'Plus Jakarta Sans',sans-serif;">“</span><p style="margin:0;font:400 16px Inter,sans-serif;line-height:1.6;color:#40544a;">The single biggest anxiety was exit — "can I get my money back, and when?"</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 09 COMPETITIVE ===== -->
+  <section id="competitive" style="padding:20px 40px 110px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">09</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Competitive Analysis</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:820px;line-height:1.1;">Where the category leaves trust on the table.</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:30px;">
+          <div style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;margin-bottom:6px;">DeFi yield aggregators</div>
+          <div style="font:500 13px Inter,sans-serif;color:#7a9184;margin-bottom:20px;">High-APY farms</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#2f8f52;font-weight:700;">＋</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#40544a;">Fast onboarding, one-click deposits.</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#c0392b;font-weight:700;">－</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#40544a;">Volatile reward tokens obscure real returns.</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#c0392b;font-weight:700;">－</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#40544a;">No principal protection or exit clarity.</span></div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:30px;">
+          <div style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;margin-bottom:6px;">TradFi bond platforms</div>
+          <div style="font:500 13px Inter,sans-serif;color:#7a9184;margin-bottom:20px;">Neo-brokerages</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#2f8f52;font-weight:700;">＋</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#40544a;">Familiar, trustworthy fixed-income framing.</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#2f8f52;font-weight:700;">＋</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#40544a;">Clear maturity and payout schedules.</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#c0392b;font-weight:700;">－</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#40544a;">Opaque back-end; no real-time solvency view.</span></div>
+          </div>
+        </div>
+        <div style="background:#183D2A;border-radius:16px;padding:30px;position:relative;">
+          <span style="position:absolute;top:22px;right:22px;font:700 11px 'Plus Jakarta Sans',sans-serif;color:#183D2A;background:#F5B800;padding:5px 11px;border-radius:999px;">GILDER</span>
+          <div style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:6px;">GILDer Protocol</div>
+          <div style="font:500 13px Inter,sans-serif;color:#7fae90;margin-bottom:20px;">The opportunity</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#F5B800;font-weight:700;">＋</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#cfe6d6;">Bond framing with on-chain, real-time transparency.</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#F5B800;font-weight:700;">＋</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#cfe6d6;">Yield paid in USDC, principal ring-fenced at 80%.</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#F5B800;font-weight:700;">＋</span><span style="font:400 14px Inter,sans-serif;line-height:1.5;color:#cfe6d6;">Protocol Health and exit modelling built into the UI.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 10 PERSONAS ===== -->
+  <section id="personas" style="padding:110px 40px;background:#e0f2dc;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">10</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">User Personas</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">Two audiences, one shared need for clarity.</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div style="background:#fff;border-radius:18px;padding:34px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="display:flex;gap:20px;align-items:center;margin-bottom:24px;">
+            <div style="flex:none;width:76px;height:76px;border-radius:16px;background:repeating-linear-gradient(45deg,#d7ead0,#d7ead0 8px,#cfe3c7 8px,#cfe3c7 16px);display:flex;align-items:center;justify-content:center;font:500 9px 'JetBrains Mono',monospace;color:#6a806f;text-align:center;">[ PORTRAIT ]</div>
+            <div>
+              <div style="font:700 22px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Daniel — The Cautious Convert</div>
+              <div style="font:500 14px Inter,sans-serif;color:#7a9184;">38 · Ex-banker, first DeFi position</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div>
+              <div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#F5B800;margin-bottom:8px;">Goals</div>
+              <ul style="margin:0;padding-left:18px;font:400 14px Inter,sans-serif;line-height:1.6;color:#40544a;"><li>Beat savings-account yield safely</li><li>Understand risk before depositing</li></ul>
+            </div>
+            <div>
+              <div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#c0392b;margin-bottom:8px;">Frustrations</div>
+              <ul style="margin:0;padding-left:18px;font:400 14px Inter,sans-serif;line-height:1.6;color:#40544a;"><li>Jargon-heavy dashboards</li><li>Fear of losing principal</li></ul>
+            </div>
+          </div>
+          <div style="margin-top:22px;padding-top:20px;border-top:1px solid rgba(24,61,42,0.08);font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;font-style:italic;">"Show me exactly what happens to my money, and when I can get it back."</div>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:34px;border:1px solid rgba(24,61,42,0.08);">
+          <div style="display:flex;gap:20px;align-items:center;margin-bottom:24px;">
+            <div style="flex:none;width:76px;height:76px;border-radius:16px;background:repeating-linear-gradient(45deg,#d7ead0,#d7ead0 8px,#cfe3c7 8px,#cfe3c7 16px);display:flex;align-items:center;justify-content:center;font:500 9px 'JetBrains Mono',monospace;color:#6a806f;text-align:center;">[ PORTRAIT ]</div>
+            <div>
+              <div style="font:700 22px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Priya — The Treasury Operator</div>
+              <div style="font:500 14px Inter,sans-serif;color:#7a9184;">44 · Manages a DAO / fund treasury</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div>
+              <div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#F5B800;margin-bottom:8px;">Goals</div>
+              <ul style="margin:0;padding-left:18px;font:400 14px Inter,sans-serif;line-height:1.6;color:#40544a;"><li>Deploy large tickets predictably</li><li>Access liquidity without exiting</li></ul>
+            </div>
+            <div>
+              <div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#c0392b;margin-bottom:8px;">Frustrations</div>
+              <ul style="margin:0;padding-left:18px;font:400 14px Inter,sans-serif;line-height:1.6;color:#40544a;"><li>No solvency transparency</li><li>Manual position tracking</li></ul>
+            </div>
+          </div>
+          <div style="margin-top:22px;padding-top:20px;border-top:1px solid rgba(24,61,42,0.08);font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;font-style:italic;">"I need to prove to my board that the protocol can actually pay."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11 JOURNEY ===== -->
+  <section id="journey" style="padding:110px 40px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">11</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">User Journey</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">Mapping trust across the first deposit.</h2>
+      <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:36px 30px;overflow-x:auto;">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;min-width:900px;">
+          <div><div style="font:700 15px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Discover</div><div style="font:400 13px Inter,sans-serif;color:#7a9184;margin-top:4px;">Lands on marketing site</div></div>
+          <div><div style="font:700 15px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Evaluate</div><div style="font:400 13px Inter,sans-serif;color:#7a9184;margin-top:4px;">Runs the calculator</div></div>
+          <div><div style="font:700 15px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Connect</div><div style="font:400 13px Inter,sans-serif;color:#7a9184;margin-top:4px;">Links wallet</div></div>
+          <div><div style="font:700 15px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Deposit</div><div style="font:400 13px Inter,sans-serif;color:#7a9184;margin-top:4px;">Initiates a bond</div></div>
+          <div><div style="font:700 15px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Manage</div><div style="font:400 13px Inter,sans-serif;color:#7a9184;margin-top:4px;">Tracks yield &amp; health</div></div>
+        </div>
+        <div style="position:relative;height:130px;margin:26px 0 20px;min-width:900px;">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(to right,rgba(24,61,42,0.06),rgba(24,61,42,0.06) 1px,transparent 1px,transparent 20%);"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;height:100%;">
+            <div style="display:flex;justify-content:center;align-items:flex-end;height:100%;"><span style="width:16px;height:16px;border-radius:50%;background:#3f7d5a;margin-bottom:64px;"></span></div>
+            <div style="display:flex;justify-content:center;align-items:flex-end;height:100%;"><span style="width:16px;height:16px;border-radius:50%;background:#F5B800;margin-bottom:88px;"></span></div>
+            <div style="display:flex;justify-content:center;align-items:flex-end;height:100%;"><span style="width:16px;height:16px;border-radius:50%;background:#c0392b;margin-bottom:34px;"></span></div>
+            <div style="display:flex;justify-content:center;align-items:flex-end;height:100%;"><span style="width:16px;height:16px;border-radius:50%;background:#F5B800;margin-bottom:78px;"></span></div>
+            <div style="display:flex;justify-content:center;align-items:flex-end;height:100%;"><span style="width:16px;height:16px;border-radius:50%;background:#2f8f52;margin-bottom:100px;"></span></div>
+          </div>
+          <div style="position:absolute;left:12px;top:0;font:500 11px 'JetBrains Mono',monospace;color:#7a9184;">satisfaction ↑</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;min-width:900px;">
+          <div style="background:#f3faf0;border-radius:10px;padding:14px;"><div style="font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:0.1em;color:#c0392b;">Pain</div><div style="font:400 13px Inter,sans-serif;color:#40544a;margin-top:6px;">"Is this just another farm?"</div></div>
+          <div style="background:#f3faf0;border-radius:10px;padding:14px;"><div style="font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:0.1em;color:#2f8f52;">Win</div><div style="font:400 13px Inter,sans-serif;color:#40544a;margin-top:6px;">Numbers are transparent &amp; editable.</div></div>
+          <div style="background:#f3faf0;border-radius:10px;padding:14px;"><div style="font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:0.1em;color:#c0392b;">Pain</div><div style="font:400 13px Inter,sans-serif;color:#40544a;margin-top:6px;">Wallet signing feels risky.</div></div>
+          <div style="background:#f3faf0;border-radius:10px;padding:14px;"><div style="font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:0.1em;color:#2f8f52;">Win</div><div style="font:400 13px Inter,sans-serif;color:#40544a;margin-top:6px;">Allocation shown before confirm.</div></div>
+          <div style="background:#f3faf0;border-radius:10px;padding:14px;"><div style="font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:0.1em;color:#2f8f52;">Win</div><div style="font:400 13px Inter,sans-serif;color:#40544a;margin-top:6px;">Daily payouts build confidence.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 12 IA ===== -->
+  <section id="ia" style="padding:110px 40px;background:#123020;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">12</span>
+        <span style="width:26px;height:2px;background:#F5B800;opacity:0.4;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#7fae90;">Information Architecture</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#EAF8E8;max-width:760px;line-height:1.1;">One authenticated hub, seven clear destinations.</h2>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+        <div style="background:#F5B800;color:#183D2A;font:800 18px 'Plus Jakarta Sans',sans-serif;padding:16px 40px;border-radius:12px;">GILDer App</div>
+        <div style="width:2px;height:34px;background:rgba(245,184,0,0.4);"></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%;">
+          <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.16);border-radius:14px;padding:22px;">
+            <div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:12px;">Dashboard</div>
+            <div style="font:400 13px Inter,sans-serif;line-height:1.8;color:#9cc0a9;">Overview · LTV gauge<br>Total returns · Allocation<br>Action required · TVG</div>
+          </div>
+          <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.16);border-radius:14px;padding:22px;">
+            <div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:12px;">My TD's</div>
+            <div style="font:400 13px Inter,sans-serif;line-height:1.8;color:#9cc0a9;">Active · Matured · Closed<br>Bond detail<br>Auto-compound toggle</div>
+          </div>
+          <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.16);border-radius:14px;padding:22px;">
+            <div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:12px;">Loans</div>
+            <div style="font:400 13px Inter,sans-serif;line-height:1.8;color:#9cc0a9;">Overview · Avg LTV<br>Active / closed loans<br>Borrow · Repay</div>
+          </div>
+          <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.16);border-radius:14px;padding:22px;">
+            <div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:12px;">My Tokens</div>
+            <div style="font:400 13px Inter,sans-serif;line-height:1.8;color:#9cc0a9;">GIL holdings<br>Buy token<br>TVG floor</div>
+          </div>
+          <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.16);border-radius:14px;padding:22px;">
+            <div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:12px;">Protocol Health</div>
+            <div style="font:400 13px Inter,sans-serif;line-height:1.8;color:#9cc0a9;">TVL · Treasury<br>Collateralisation<br>Coverage runway</div>
+          </div>
+          <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.16);border-radius:14px;padding:22px;">
+            <div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:12px;">Activity</div>
+            <div style="font:400 13px Inter,sans-serif;line-height:1.8;color:#9cc0a9;">Transaction history<br>Earned / invested<br>Withdrawals</div>
+          </div>
+          <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.16);border-radius:14px;padding:22px;">
+            <div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:12px;">Settings</div>
+            <div style="font:400 13px Inter,sans-serif;line-height:1.8;color:#9cc0a9;">Profile · Wallet<br>Security<br>Preferences</div>
+          </div>
+          <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.16);border-radius:14px;padding:22px;">
+            <div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;margin-bottom:12px;">Help / Support</div>
+            <div style="font:400 13px Inter,sans-serif;line-height:1.8;color:#9cc0a9;">Guides · FAQ<br>Contact<br>Docs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 13 TASK FLOWS ===== -->
+  <section id="flows" style="padding:110px 40px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">13</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Task Flows</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">The primary flow: initiating a bond.</h2>
+      <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:40px 30px;overflow-x:auto;">
+        <div style="display:flex;align-items:center;gap:0;min-width:940px;">
+          <div style="flex:none;background:#EAF8E8;border:1px solid rgba(24,61,42,0.14);border-radius:12px;padding:16px 20px;font:600 14px Inter,sans-serif;color:#12271B;text-align:center;">Connect<br>wallet</div>
+          <div style="flex:none;width:44px;height:2px;background:#183D2A;opacity:0.3;position:relative;"><span style="position:absolute;right:-2px;top:-4px;color:#183D2A;opacity:0.5;">▶</span></div>
+          <div style="flex:none;background:#EAF8E8;border:1px solid rgba(24,61,42,0.14);border-radius:12px;padding:16px 20px;font:600 14px Inter,sans-serif;color:#12271B;text-align:center;">Open<br>calculator</div>
+          <div style="flex:none;width:44px;height:2px;background:#183D2A;opacity:0.3;position:relative;"><span style="position:absolute;right:-2px;top:-4px;color:#183D2A;opacity:0.5;">▶</span></div>
+          <div style="flex:none;width:104px;height:104px;background:#183D2A;transform:rotate(45deg);border-radius:12px;display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(-45deg);font:600 12px Inter,sans-serif;color:#F5B800;text-align:center;line-height:1.3;">Standard<br>or Turbo?</span></div>
+          <div style="flex:none;width:44px;height:2px;background:#183D2A;opacity:0.3;position:relative;"><span style="position:absolute;right:-2px;top:-4px;color:#183D2A;opacity:0.5;">▶</span></div>
+          <div style="flex:none;background:#EAF8E8;border:1px solid rgba(24,61,42,0.14);border-radius:12px;padding:16px 20px;font:600 14px Inter,sans-serif;color:#12271B;text-align:center;">Set amount<br>&amp; duration</div>
+          <div style="flex:none;width:44px;height:2px;background:#183D2A;opacity:0.3;position:relative;"><span style="position:absolute;right:-2px;top:-4px;color:#183D2A;opacity:0.5;">▶</span></div>
+          <div style="flex:none;background:#EAF8E8;border:1px solid rgba(24,61,42,0.14);border-radius:12px;padding:16px 20px;font:600 14px Inter,sans-serif;color:#12271B;text-align:center;">Review<br>allocation</div>
+          <div style="flex:none;width:44px;height:2px;background:#183D2A;opacity:0.3;position:relative;"><span style="position:absolute;right:-2px;top:-4px;color:#183D2A;opacity:0.5;">▶</span></div>
+          <div style="flex:none;background:#F5B800;border-radius:12px;padding:16px 20px;font:700 14px Inter,sans-serif;color:#183D2A;text-align:center;">Sign &amp;<br>confirm</div>
+        </div>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(24,61,42,0.08);font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;max-width:760px;">Every decision point exposes the numbers behind it. The "Review allocation" step — showing the 80/20 split before signing — was added after testing revealed users hesitated to sign without seeing where capital would land.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 14 WIREFRAMES ===== -->
+  <section id="wireframes" style="padding:110px 40px;background:#e0f2dc;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">14</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Wireframes</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">From rough structure to resolved layout.</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div>
+          <div style="font:700 14px 'Plus Jakarta Sans',sans-serif;color:#12271B;margin-bottom:12px;display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#c9d6c4;"></span>Low fidelity</div>
+          <div style="background:#fff;border:1px dashed rgba(24,61,42,0.25);border-radius:14px;padding:20px;height:320px;">
+            <div style="height:20px;background:#e4ece0;border-radius:4px;margin-bottom:14px;width:50%;"></div>
+            <div style="display:flex;gap:10px;margin-bottom:14px;"><div style="flex:1;height:56px;background:#eef3ea;border-radius:6px;"></div><div style="flex:1;height:56px;background:#eef3ea;border-radius:6px;"></div><div style="flex:1;height:56px;background:#eef3ea;border-radius:6px;"></div></div>
+            <div style="height:120px;background:#eef3ea;border-radius:6px;margin-bottom:14px;"></div>
+            <div style="height:14px;background:#e4ece0;border-radius:4px;margin-bottom:8px;"></div>
+            <div style="height:14px;background:#e4ece0;border-radius:4px;width:70%;"></div>
+          </div>
+          <p style="margin:14px 0 0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Grayscale blocks to agree structure and hierarchy fast.</p>
+        </div>
+        <div>
+          <div style="font:700 14px 'Plus Jakarta Sans',sans-serif;color:#12271B;margin-bottom:12px;display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#7fae90;"></span>Mid fidelity</div>
+          <div style="background:#fff;border:1px solid rgba(24,61,42,0.14);border-radius:14px;padding:20px;height:320px;">
+            <div style="height:20px;background:#183D2A;opacity:0.15;border-radius:4px;margin-bottom:14px;width:55%;"></div>
+            <div style="display:flex;gap:10px;margin-bottom:14px;"><div style="flex:1;height:56px;background:#dcebd6;border:1px solid rgba(24,61,42,0.12);border-radius:8px;"></div><div style="flex:1;height:56px;background:#dcebd6;border:1px solid rgba(24,61,42,0.12);border-radius:8px;"></div><div style="flex:1;height:56px;background:#dcebd6;border:1px solid rgba(24,61,42,0.12);border-radius:8px;"></div></div>
+            <div style="height:120px;background:#dcebd6;border:1px solid rgba(24,61,42,0.12);border-radius:8px;margin-bottom:14px;position:relative;"><div style="position:absolute;left:16px;bottom:16px;right:16px;height:2px;background:#7fae90;"></div></div>
+            <div style="height:14px;background:#c8dcc1;border-radius:4px;margin-bottom:8px;"></div>
+            <div style="height:14px;background:#c8dcc1;border-radius:4px;width:70%;"></div>
+          </div>
+          <p style="margin:14px 0 0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Real components and copy; still monochrome to focus on flow.</p>
+        </div>
+        <div>
+          <div style="font:700 14px 'Plus Jakarta Sans',sans-serif;color:#12271B;margin-bottom:12px;display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#F5B800;"></span>High fidelity</div>
+          <div style="background:#fff;border:1px solid rgba(24,61,42,0.14);border-radius:14px;padding:20px;height:320px;box-shadow:0 20px 40px -30px rgba(16,44,30,0.5);">
+            <div style="height:20px;background:#183D2A;border-radius:4px;margin-bottom:14px;width:55%;"></div>
+            <div style="display:flex;gap:10px;margin-bottom:14px;"><div style="flex:1;height:56px;background:#EAF8E8;border:1px solid rgba(24,61,42,0.12);border-radius:8px;"></div><div style="flex:1;height:56px;background:#183D2A;border-radius:8px;"></div><div style="flex:1;height:56px;background:#EAF8E8;border:1px solid rgba(24,61,42,0.12);border-radius:8px;"></div></div>
+            <div style="height:120px;background:linear-gradient(160deg,#dcebd6,#EAF8E8);border-radius:8px;margin-bottom:14px;position:relative;overflow:hidden;"><div style="position:absolute;left:0;bottom:0;right:0;height:60%;background:linear-gradient(to top,rgba(63,125,90,0.35),transparent);"></div></div>
+            <div style="display:flex;gap:10px;"><div style="height:28px;flex:1;background:#F5B800;border-radius:8px;"></div><div style="height:28px;flex:1;background:#EAF8E8;border:1px solid rgba(24,61,42,0.14);border-radius:8px;"></div></div>
+          </div>
+          <p style="margin:14px 0 0;font:400 14px Inter,sans-serif;line-height:1.6;color:#51665A;">Full brand, color, and interaction — ready for prototyping.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 15 DESIGN SYSTEM ===== -->
+  <section id="designsystem" style="padding:110px 40px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">15</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Design System</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:820px;line-height:1.1;">One system, engineered for both surfaces.</h2>
+
+      <!-- colors -->
+      <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:32px;margin-bottom:20px;">
+        <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:22px;">Color</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
+          <div><div style="height:88px;border-radius:12px;background:#EAF8E8;border:1px solid rgba(24,61,42,0.12);"></div><div style="margin-top:10px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Soft Mint</div><div style="font:500 12px 'JetBrains Mono',monospace;color:#7a9184;">#EAF8E8</div></div>
+          <div><div style="height:88px;border-radius:12px;background:#183D2A;"></div><div style="margin-top:10px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Dark Green</div><div style="font:500 12px 'JetBrains Mono',monospace;color:#7a9184;">#183D2A</div></div>
+          <div><div style="height:88px;border-radius:12px;background:#F5B800;"></div><div style="margin-top:10px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Yellow Accent</div><div style="font:500 12px 'JetBrains Mono',monospace;color:#7a9184;">#F5B800</div></div>
+          <div><div style="height:88px;border-radius:12px;background:#3f7d5a;"></div><div style="margin-top:10px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Sage</div><div style="font:500 12px 'JetBrains Mono',monospace;color:#7a9184;">#3F7D5A</div></div>
+          <div><div style="height:88px;border-radius:12px;background:#fff;border:1px solid rgba(24,61,42,0.12);"></div><div style="margin-top:10px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Card White</div><div style="font:500 12px 'JetBrains Mono',monospace;color:#7a9184;">#FFFFFF</div></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:20px;margin-bottom:20px;">
+        <!-- typography -->
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:32px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:22px;">Typography</div>
+          <div style="font:800 44px 'Plus Jakarta Sans',sans-serif;color:#12271B;line-height:1;">Plus Jakarta Sans</div>
+          <div style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;margin:6px 0 22px;">Display / Headings — 500·600·700·800</div>
+          <div style="font:400 24px Inter,sans-serif;color:#12271B;">Inter — the reading voice</div>
+          <div style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;margin:6px 0 22px;">Body / UI — 400·500·600·700</div>
+          <div style="font:500 20px 'JetBrains Mono',monospace;color:#12271B;">1,234.56 USDC</div>
+          <div style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;margin-top:6px;">JetBrains Mono — figures &amp; addresses</div>
+        </div>
+        <!-- buttons -->
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:32px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:22px;">Buttons</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <button style="border:none;background:#F5B800;color:#183D2A;font:700 15px 'Plus Jakarta Sans',sans-serif;padding:14px 20px;border-radius:10px;cursor:pointer;">Primary — Buy Bond →</button>
+            <button style="border:none;background:#183D2A;color:#EAF8E8;font:700 15px 'Plus Jakarta Sans',sans-serif;padding:14px 20px;border-radius:10px;cursor:pointer;">Secondary — Initiate TD →</button>
+            <button style="background:transparent;border:1.5px solid #183D2A;color:#183D2A;font:700 15px 'Plus Jakarta Sans',sans-serif;padding:12px 20px;border-radius:10px;cursor:pointer;">Ghost — View More →</button>
+            <button style="border:none;background:#f0f6ee;color:#7a9184;font:700 15px 'Plus Jakarta Sans',sans-serif;padding:14px 20px;border-radius:10px;">Disabled</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px;">
+        <!-- components / forms -->
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:20px;">Forms &amp; Inputs</div>
+          <div style="border:1.5px solid rgba(24,61,42,0.18);border-radius:10px;padding:12px 14px;font:500 14px Inter,sans-serif;color:#7a9184;margin-bottom:12px;">Search here…</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font:500 14px Inter,sans-serif;color:#12271B;">Auto-compound</span><span style="width:44px;height:24px;border-radius:999px;background:#183D2A;position:relative;"><span style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#EAF8E8;"></span></span></div>
+          <div style="display:flex;gap:8px;"><span style="font:600 12px Inter,sans-serif;background:#183D2A;color:#EAF8E8;padding:8px 14px;border-radius:999px;">Active</span><span style="font:600 12px Inter,sans-serif;background:#EAF8E8;color:#51665A;padding:8px 14px;border-radius:999px;">Closed</span></div>
+        </div>
+        <!-- cards -->
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:20px;">Cards &amp; Chips</div>
+          <div style="border:1px solid rgba(24,61,42,0.12);border-radius:12px;padding:16px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font:500 13px Inter,sans-serif;color:#7a9184;">Total Holdings</span><span style="font:600 12px Inter,sans-serif;color:#2f8f52;">+18.2%</span></div>
+            <div style="font:700 22px 'Plus Jakarta Sans',sans-serif;color:#12271B;margin-top:6px;">$24,850.50</div>
+          </div>
+          <div style="display:flex;gap:8px;"><span style="font:600 12px Inter,sans-serif;background:#dcefd5;color:#2c6b41;padding:6px 12px;border-radius:999px;">Standard</span><span style="font:600 12px Inter,sans-serif;background:#F5B800;color:#183D2A;padding:6px 12px;border-radius:999px;">Turbo</span></div>
+        </div>
+        <!-- icons / grid -->
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:28px;">
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:20px;">Iconography &amp; Grid</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;">
+            <div style="aspect-ratio:1;border-radius:10px;background:#EAF8E8;display:flex;align-items:center;justify-content:center;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#183D2A;">▦</div>
+            <div style="aspect-ratio:1;border-radius:10px;background:#EAF8E8;display:flex;align-items:center;justify-content:center;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#183D2A;">◈</div>
+            <div style="aspect-ratio:1;border-radius:10px;background:#EAF8E8;display:flex;align-items:center;justify-content:center;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#183D2A;">⛨</div>
+            <div style="aspect-ratio:1;border-radius:10px;background:#EAF8E8;display:flex;align-items:center;justify-content:center;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#183D2A;">◎</div>
+          </div>
+          <div style="font:500 12px 'JetBrains Mono',monospace;color:#7a9184;line-height:1.9;">12-col · 24px gutter<br>Spacing scale: 4 · 8 · 12 · 16 · 24 · 32 · 48<br>Radius: 10 / 12 / 16px</div>
+        </div>
+      </div>
+
+      <!-- charts -->
+      <div style="background:#183D2A;border-radius:18px;padding:32px;">
+        <div style="font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7fae90;margin-bottom:22px;">Charts &amp; Data Viz</div>
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;">
+          <div style="position:relative;height:150px;border-bottom:1px solid rgba(245,184,0,0.2);border-left:1px solid rgba(245,184,0,0.2);">
+            <div style="position:absolute;left:0;right:0;bottom:0;height:70%;background:linear-gradient(to top,rgba(127,174,144,0.5),rgba(127,174,144,0.05));border-radius:0 0 0 0;clip-path:polygon(0 100%,0 60%,15% 55%,30% 42%,45% 46%,60% 30%,75% 34%,90% 18%,100% 12%,100% 100%);"></div>
+            <div style="position:absolute;left:0;right:0;bottom:42%;height:2px;background:#7fae90;clip-path:polygon(0 55%,15% 50%,30% 30%,45% 38%,60% 8%,75% 16%,90% -30%,100% -46%,100% 60%,0 60%);opacity:0.9;"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:10px;"><span style="width:12px;height:12px;border-radius:3px;background:#c9d6c4;"></span><span style="font:500 14px Inter,sans-serif;color:#cfe6d6;flex:1;">Standard Bond</span><span style="font:600 14px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">45%</span></div>
+            <div style="display:flex;align-items:center;gap:10px;"><span style="width:12px;height:12px;border-radius:3px;background:#F5B800;"></span><span style="font:500 14px Inter,sans-serif;color:#cfe6d6;flex:1;">Turbo Bond</span><span style="font:600 14px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">25%</span></div>
+            <div style="display:flex;align-items:center;gap:10px;"><span style="width:12px;height:12px;border-radius:3px;background:#3f7d5a;"></span><span style="font:500 14px Inter,sans-serif;color:#cfe6d6;flex:1;">Matured Bond</span><span style="font:600 14px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">30%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 16 BRAND VOICE ===== -->
+  <section id="voice" style="padding:110px 40px;background:#123020;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">16</span>
+        <span style="width:26px;height:2px;background:#F5B800;opacity:0.4;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#7fae90;">Brand Voice</span>
+      </div>
+      <h2 style="margin:0 0 16px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#EAF8E8;max-width:820px;line-height:1.1;">Renaming the mechanics to sound institutional.</h2>
+      <p style="margin:0 0 46px;max-width:720px;font:400 18px Inter,sans-serif;line-height:1.7;color:#bcd9c6;">Generic DeFi verbs signalled "farm." I rewrote the product lexicon so every action read like a considered financial decision — precise, deliberate, and never hyped.</p>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:0;background:#0f2a1b;border:1px solid rgba(245,184,0,0.14);border-radius:16px;overflow:hidden;">
+        <div style="padding:20px 28px;font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7fae90;border-bottom:1px solid rgba(245,184,0,0.1);">Before</div>
+        <div style="border-bottom:1px solid rgba(245,184,0,0.1);"></div>
+        <div style="padding:20px 28px;font:600 12px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#F5B800;border-bottom:1px solid rgba(245,184,0,0.1);">After</div>
+
+        <div style="padding:18px 28px;font:400 17px Inter,sans-serif;color:#9cc0a9;border-bottom:1px solid rgba(245,184,0,0.06);">Deposit</div>
+        <div style="display:flex;align-items:center;justify-content:center;color:#F5B800;border-bottom:1px solid rgba(245,184,0,0.06);">→</div>
+        <div style="padding:18px 28px;font:600 17px Inter,sans-serif;color:#EAF8E8;border-bottom:1px solid rgba(245,184,0,0.06);">Deploy Capital</div>
+
+        <div style="padding:18px 28px;font:400 17px Inter,sans-serif;color:#9cc0a9;border-bottom:1px solid rgba(245,184,0,0.06);">Auto Compound</div>
+        <div style="display:flex;align-items:center;justify-content:center;color:#F5B800;border-bottom:1px solid rgba(245,184,0,0.06);">→</div>
+        <div style="padding:18px 28px;font:600 17px Inter,sans-serif;color:#EAF8E8;border-bottom:1px solid rgba(245,184,0,0.06);">Automated Reinvestment</div>
+
+        <div style="padding:18px 28px;font:400 17px Inter,sans-serif;color:#9cc0a9;border-bottom:1px solid rgba(245,184,0,0.06);">Stake</div>
+        <div style="display:flex;align-items:center;justify-content:center;color:#F5B800;border-bottom:1px solid rgba(245,184,0,0.06);">→</div>
+        <div style="padding:18px 28px;font:600 17px Inter,sans-serif;color:#EAF8E8;border-bottom:1px solid rgba(245,184,0,0.06);">Open Term Deposit</div>
+
+        <div style="padding:18px 28px;font:400 17px Inter,sans-serif;color:#9cc0a9;border-bottom:1px solid rgba(245,184,0,0.06);">APY Farm</div>
+        <div style="display:flex;align-items:center;justify-content:center;color:#F5B800;border-bottom:1px solid rgba(245,184,0,0.06);">→</div>
+        <div style="padding:18px 28px;font:600 17px Inter,sans-serif;color:#EAF8E8;border-bottom:1px solid rgba(245,184,0,0.06);">Structured Yield</div>
+
+        <div style="padding:18px 28px;font:400 17px Inter,sans-serif;color:#9cc0a9;">Collateral Pool</div>
+        <div style="display:flex;align-items:center;justify-content:center;color:#F5B800;">→</div>
+        <div style="padding:18px 28px;font:600 17px Inter,sans-serif;color:#EAF8E8;">Safe Vault Reserve</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 17 SHOWCASE ===== -->
+  <section id="showcase" style="padding:110px 40px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">17</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Final UI Showcase</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">The shipped interface.</h2>
+
+      <!-- Landing full-bleed -->
+      <div style="margin-bottom:22px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;"><span style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Landing Page</span><span style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;">marketing · light theme</span></div>
+        <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);box-shadow:0 30px 60px -40px rgba(16,44,30,0.4);">
+          <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#183D2A;"><span style="width:11px;height:11px;border-radius:50%;background:#F5B800;"></span><span style="width:11px;height:11px;border-radius:50%;background:#3f7d5a;"></span><span style="width:11px;height:11px;border-radius:50%;background:#2a5740;"></span></div>
+          <div style="max-height:640px;overflow:hidden;"><img src="assets/landing-light.jpg" alt="Landing page" style="display:block;width:100%;"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard pair -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px;">
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;"><span style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Dashboard</span><span style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;">light</span></div>
+          <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);"><img src="assets/dashboard-light.png" alt="Dashboard light" style="display:block;width:100%;"></div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;"><span style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Dashboard</span><span style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;">dark</span></div>
+          <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);"><img src="assets/dashboard-dark.png" alt="Dashboard dark" style="display:block;width:100%;"></div>
+        </div>
+      </div>
+
+      <!-- Wallet pair -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px;">
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;"><span style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Wallet Connection</span><span style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;">select provider</span></div>
+          <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);"><img src="assets/wallet-connect.png" alt="Wallet connect" style="display:block;width:100%;"></div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;"><span style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Wallet Auth</span><span style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;">approval pending</span></div>
+          <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);"><img src="assets/wallet-approval.png" alt="Wallet approval" style="display:block;width:100%;"></div>
+        </div>
+      </div>
+
+      <!-- Portfolio / TDs -->
+      <div style="margin-bottom:22px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;"><span style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Portfolio — My TD's</span><span style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;">active positions</span></div>
+        <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);"><img src="assets/mytds.jpg" alt="My TDs" style="display:block;width:100%;"></div>
+      </div>
+
+      <!-- Loans -->
+      <div style="margin-bottom:22px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;"><span style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Loans &amp; LTV</span><span style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;">borrow against vault</span></div>
+        <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);"><img src="assets/loans.jpg" alt="Loans" style="display:block;width:100%;"></div>
+      </div>
+
+      <!-- Protocol health -->
+      <div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;"><span style="font:700 18px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Calculator &amp; Protocol Health</span><span style="font:500 13px 'JetBrains Mono',monospace;color:#7a9184;">transparency view</span></div>
+        <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(24,61,42,0.12);"><div style="max-height:820px;overflow:hidden;"><img src="assets/protocol-health.jpg" alt="Protocol health" style="display:block;width:100%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 18 FEATURE DEEP DIVE ===== -->
+  <section id="features" style="padding:110px 40px;background:#e0f2dc;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">18</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Feature Deep Dive</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">Three decisions worth explaining.</h2>
+
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <!-- Feature 1 -->
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:36px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;"><span style="font:700 12px 'Plus Jakarta Sans',sans-serif;color:#183D2A;background:#F5B800;padding:6px 12px;border-radius:999px;">FEATURE 01</span><h3 style="margin:0;font:700 26px 'Plus Jakarta Sans',sans-serif;color:#12271B;">The Yield Calculator</h3></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#c0392b;margin-bottom:8px;">Problem</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Users wouldn't deposit into a rate they couldn't verify against their own numbers.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#2f8f52;margin-bottom:8px;">Solution</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">A live calculator with amount, duration, and Standard/Turbo toggle updating daily, annual, and full-term returns.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#F5B800;margin-bottom:8px;">Design decision</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Added an "early exit" table so the cost of leaving early is visible up front, not hidden.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:8px;">Expected impact</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Fewer pre-deposit support questions; higher confidence to commit longer durations.</p></div>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:36px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;"><span style="font:700 12px 'Plus Jakarta Sans',sans-serif;color:#183D2A;background:#F5B800;padding:6px 12px;border-radius:999px;">FEATURE 02</span><h3 style="margin:0;font:700 26px 'Plus Jakarta Sans',sans-serif;color:#12271B;">LTV &amp; the Loan Flow</h3></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#c0392b;margin-bottom:8px;">Problem</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Borrowing against a position silently raised liquidation risk with no visible warning.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#2f8f52;margin-bottom:8px;">Solution</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">A color-coded LTV bar — Safe / Risky — on every loan row and a live gauge on the dashboard.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#F5B800;margin-bottom:8px;">Design decision</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Risk uses red only past threshold, so "safe" stays calm and green — signal, not alarm fatigue.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:8px;">Expected impact</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Users understand borrowing headroom before acting, reducing risky over-leverage.</p></div>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:18px;padding:36px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;"><span style="font:700 12px 'Plus Jakarta Sans',sans-serif;color:#183D2A;background:#F5B800;padding:6px 12px;border-radius:999px;">FEATURE 03</span><h3 style="margin:0;font:700 26px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Protocol Health &amp; Wallet Auth</h3></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#c0392b;margin-bottom:8px;">Problem</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Institutional users need proof of solvency, and wallet signing is the scariest first step.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#2f8f52;margin-bottom:8px;">Solution</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">A public Protocol Health page (TVL, runway, collateralisation) and a guided, status-driven wallet connect.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#F5B800;margin-bottom:8px;">Design decision</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Auth shows the exact request ID and a clear "Approval Pending" state, so nothing feels ambiguous.</p></div>
+            <div><div style="font:600 11px Inter,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7a9184;margin-bottom:8px;">Expected impact</div><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.6;color:#40544a;">Lower connect-step drop-off; a credible artefact treasury operators can show a board.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 19 CHALLENGES ===== -->
+  <section id="challenges" style="padding:110px 40px;background:#123020;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">19</span>
+        <span style="width:26px;height:2px;background:#F5B800;opacity:0.4;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#7fae90;">Challenges</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#EAF8E8;max-width:760px;line-height:1.1;">What made this hard.</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.14);border-radius:16px;padding:30px;"><h3 style="margin:0 0 12px;font:700 19px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">Density without clutter</h3><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#9cc0a9;">The dashboard has to carry a lot of live data. Balancing information density against calm required a strict grid and a disciplined type scale.</p></div>
+        <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.14);border-radius:16px;padding:30px;"><h3 style="margin:0 0 12px;font:700 19px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">Explaining without teaching</h3><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#9cc0a9;">Terms like TVG and LTV needed inline clarity for newcomers without patronising experienced users. Progressive disclosure did the heavy lifting.</p></div>
+        <div style="background:#0f2a1b;border:1px solid rgba(245,184,0,0.14);border-radius:16px;padding:30px;"><h3 style="margin:0 0 12px;font:700 19px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">One system, two themes</h3><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#9cc0a9;">Light and dark surfaces had to feel like one product. Tokenising color and elevation early kept both themes in lock-step.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 20 LEARNINGS ===== -->
+  <section id="learnings" style="padding:110px 40px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">20</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Learnings</span>
+      </div>
+      <h2 style="margin:0 0 46px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;max-width:760px;line-height:1.1;">What I'd carry into the next project.</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:30px;"><div style="font:800 30px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">01</div><h3 style="margin:14px 0 10px;font:700 19px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Vocabulary is design</h3><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#51665A;">A shared glossary with engineering removed more ambiguity than any single UI decision. Naming came first.</p></div>
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:30px;"><div style="font:800 30px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">02</div><h3 style="margin:14px 0 10px;font:700 19px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Transparency converts</h3><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#51665A;">In finance, showing the mechanics is the marketing. The calculator and health page did more for trust than any hero copy.</p></div>
+        <div style="background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:16px;padding:30px;"><div style="font:800 30px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">03</div><h3 style="margin:14px 0 10px;font:700 19px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Systemise early</h3><p style="margin:0;font:400 15px Inter,sans-serif;line-height:1.65;color:#51665A;">Committing to tokens and components before high-fidelity screens made two themes and handoff dramatically faster.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 21 FUTURE ===== -->
+  <section id="future" style="padding:20px 40px 110px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">21</span>
+        <span style="width:26px;height:2px;background:#183D2A;opacity:0.25;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#51665A;">Future Improvements</span>
+      </div>
+      <div style="display:grid;grid-template-columns:0.8fr 1.2fr;gap:64px;align-items:start;">
+        <h2 style="margin:0;font:800 44px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#12271B;line-height:1.1;">Where the product goes next.</h2>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:14px;padding:22px 24px;"><span style="flex:none;width:28px;height:28px;border-radius:8px;background:#EAF8E8;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">A</span><div><div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Native mobile app</div><p style="margin:6px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;">Position tracking and payout alerts on the go, with biometric wallet unlock.</p></div></div>
+          <div style="display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:14px;padding:22px 24px;"><span style="flex:none;width:28px;height:28px;border-radius:8px;background:#EAF8E8;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">B</span><div><div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Portfolio simulation</div><p style="margin:6px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;">Model laddering multiple bonds and reinvestment strategies across the full three-year horizon.</p></div></div>
+          <div style="display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid rgba(24,61,42,0.10);border-radius:14px;padding:22px 24px;"><span style="flex:none;width:28px;height:28px;border-radius:8px;background:#EAF8E8;color:#183D2A;font:800 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;">C</span><div><div style="font:700 16px 'Plus Jakarta Sans',sans-serif;color:#12271B;">Accessibility pass</div><p style="margin:6px 0 0;font:400 15px Inter,sans-serif;line-height:1.6;color:#51665A;">Formal WCAG audit — the green/red risk states in particular need a non-color signal.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 22 REFLECTION ===== -->
+  <section id="reflection" style="padding:110px 40px;background:#123020;position:relative;overflow:hidden;">
+    <div style="position:absolute;bottom:-160px;right:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,0,0.12),transparent 70%);"></div>
+    <div style="max-width:900px;margin:0 auto;position:relative;text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:24px;">
+        <span style="font:800 15px 'Plus Jakarta Sans',sans-serif;color:#F5B800;">22</span>
+        <span style="width:26px;height:2px;background:#F5B800;opacity:0.4;"></span>
+        <span style="font:600 13px Inter,sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#7fae90;">Final Reflection</span>
+      </div>
+      <h2 style="margin:0 0 26px;font:800 46px 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#EAF8E8;line-height:1.15;">Trust isn't a feature you add — it's the sum of every legible decision.</h2>
+      <p style="margin:0 auto;max-width:680px;font:400 19px Inter,sans-serif;line-height:1.7;color:#bcd9c6;">GILDer taught me that in financial products, clarity is the whole job. The design didn't need to be clever; it needed to be honest — to make a complex protocol reconcile in a user's head. Every screen exists to answer one question: <em style="color:#EAF8E8;font-style:italic;">where is my money, and can I get it back?</em> Getting that answer to feel calm, credible, and inevitable was the work.</p>
+      <div style="margin-top:44px;display:inline-flex;align-items:center;gap:12px;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#F5B800;color:#183D2A;font:800 18px 'Plus Jakarta Sans',sans-serif;">G</span>
+        <span style="font:800 20px 'Plus Jakarta Sans',sans-serif;color:#EAF8E8;">GILDer Protocol</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="background:#0b2015;padding:44px 40px;">
+    <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+      <div style="font:500 14px Inter,sans-serif;color:#7fae90;">UX / Product Design Case Study · GILDer Protocol · 2026</div>
+      <div style="display:flex;gap:24px;"><a href="#hero" style="font:500 14px Inter,sans-serif;color:#bcd9c6;">Back to top</a><a href="#showcase" style="font:500 14px Inter,sans-serif;color:#bcd9c6;">UI Showcase</a><a href="#designsystem" style="font:500 14px Inter,sans-serif;color:#bcd9c6;">Design System</a></div>
+    </div>
+  </footer>
+
+  <!-- back to top -->
+  <button id="backToTop" onClick="{{ toTop }}" style="position:fixed;right:28px;bottom:28px;z-index:70;width:52px;height:52px;border-radius:14px;border:none;background:#F5B800;color:#183D2A;font:800 20px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 14px 30px -12px rgba(0,0,0,0.5);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity 0.25s,transform 0.25s;">↑</button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;highlightActiveNav&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;showBackToTop&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const navIds = ['snapshot','problem','domain','research','personas','ia','wireframes','designsystem','showcase','reflection'];
+    this.onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (this.props.showBackToTop !== false) {
+        const btn = document.getElementById('backToTop');
+        if (btn) {
+          const show = y > 700;
+          btn.style.opacity = show ? '1' : '0';
+          btn.style.pointerEvents = show ? 'auto' : 'none';
+          btn.style.transform = show ? 'translateY(0)' : 'translateY(12px)';
+        }
+      }
+      if (this.props.highlightActiveNav !== false) {
+        let current = navIds[0];
+        for (const id of navIds) {
+          const s = document.getElementById(id);
+          if (s && s.getBoundingClientRect().top <= 140) current = id;
+        }
+        document.querySelectorAll('[data-nav]').forEach(a => {
+          const active = a.getAttribute('data-nav') === current;
+          a.style.color = active ? '#F5B800' : '#c9e0d1';
+          a.style.fontWeight = active ? '700' : '500';
+        });
+      }
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+  }
+  componentWillUnmount() {
+    if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
+  }
+  renderVals() {
+    return {
+      toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' })
+    };
+  }
+}
+</script>
+<template id="__bundler_thumbnail" data-bg-color="#123020">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#123020"/>
+    <rect x="470" y="300" width="120" height="120" rx="26" fill="#F5B800"/>
+    <text x="530" y="392" font-family="Plus Jakarta Sans, sans-serif" font-size="86" font-weight="800" fill="#183D2A" text-anchor="middle">G</text>
+    <text x="628" y="392" font-family="Plus Jakarta Sans, sans-serif" font-size="80" font-weight="800" fill="#EAF8E8">GILDer</text>
+    <text x="600" y="470" font-family="Inter, sans-serif" font-size="26" font-weight="600" letter-spacing="6" fill="#7fae90" text-anchor="middle">UX CASE STUDY</text>
+  </svg>
+</template>
+</body>
+</html>
